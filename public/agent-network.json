@@ -1,0 +1,65 @@
+{
+  "$schema": "https://cognizant-ai-labs.github.io/agentic-web/spec/v1/network.json",
+  "name": "WebAgentNexus Node",
+  "version": "1.0.0",
+  "description": "Browser-native Open Agentic Web node featuring autonomous multi-agent orchestration, p2p message dispatching, and verifiable in-browser execution.",
+  "protocol": "open-agentic-web/v1",
+  "runtime": {
+    "type": "browser-worker",
+    "entry": "./runtime/agent-runtime.js",
+    "capabilities": [
+      "client-side-orchestration",
+      "p2p-postMessage-bridge",
+      "deterministic-eval",
+      "byok-llm-gateway"
+    ]
+  },
+  "endpoints": {
+    "discovery": "./agent-network.json",
+    "manifest": "./agent-network.json",
+    "interactive": "./index.html"
+  },
+  "agents": [
+    {
+      "id": "scout-agent",
+      "name": "Web Data Scout",
+      "role": "Retrieval & Structural Extraction",
+      "description": "Extracts structured metadata, schema.org tags, and Open Agentic Web manifests from target URLs.",
+      "tools": [
+        "extract_dom_semantics",
+        "fetch_agentic_manifest",
+        "sanitize_markdown"
+      ],
+      "interfaces": ["mesh/direct", "window/postMessage"]
+    },
+    {
+      "id": "synthesizer-agent",
+      "name": "Cross-Site Synthesizer",
+      "role": "Consensus & Data Aggregation",
+      "description": "Harmonizes multi-source agent outputs, resolves factual disparities, and generates unified schemas.",
+      "tools": [
+        "deduplicate_entities",
+        "score_confidence",
+        "format_json_ld"
+      ],
+      "interfaces": ["mesh/direct", "window/postMessage"]
+    },
+    {
+      "id": "verifier-agent",
+      "name": "Policy & Security Verifier",
+      "role": "Integrity & Constraint Enforcement",
+      "description": "Performs zero-trust schema validation, sanitizes prompt injections, and confirms proof-of-work/reputation.",
+      "tools": [
+        "validate_schema",
+        "detect_prompt_injection",
+        "audit_cross_origin_origin"
+      ],
+      "interfaces": ["mesh/direct", "window/postMessage"]
+    }
+  ],
+  "security": {
+    "cors": "allow-all",
+    "sandbox": "allow-scripts allow-same-origin",
+    "signature": "ed25519-public-verified"
+  }
+}
