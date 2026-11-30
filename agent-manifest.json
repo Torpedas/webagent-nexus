@@ -1,0 +1,47 @@
+{
+  "$schema": "https://cognizant-ai-labs.github.io/agentic-web/spec/v1/manifest.json",
+  "spec": "worldwide-agentic-web/mvp-v1",
+  "name": "WebAgentNexus",
+  "version": "1.0.0",
+  "description": "Open Agentic Web browser-native multi-agent node with declarative JSON orchestration, WebMCP tool schemas, BYOK LLM gateway, and cross-origin postMessage discovery.",
+  "network_config": "./agent-network.json",
+  "runtime": {
+    "type": "es-module",
+    "entry": "./runtime/agent-runtime.js",
+    "execution": "client-side-browser",
+    "zero_backend": true
+  },
+  "webmcp_tools": [
+    {
+      "name": "extract_dom_semantics",
+      "description": "Extract structured metadata and Open Agentic Web discovery links from a target document or URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "query": { "type": "string" }, "url": { "type": "string" } },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "deduplicate_entities",
+      "description": "Synthesize multi-agent outputs and compute consensus confidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "entities": { "type": "array", "items": { "type": "string" } } },
+        "required": ["entities"]
+      }
+    },
+    {
+      "name": "validate_schema",
+      "description": "Run zero-trust schema and prompt-injection policy checks on synthesized payloads.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "payload": { "type": "object" } },
+        "required": ["payload"]
+      }
+    }
+  ],
+  "byok_providers": ["mock", "gemini", "openai"],
+  "homepage": "https://torpedas.github.io/webagent-nexus/",
+  "repository": "https://github.com/Torpedas/webagent-nexus",
+  "license": "MIT"
+}
